@@ -67,7 +67,7 @@
         device = <&trackball>;
 
         scroller {
-            layers = <5>;
+            layers = <3>;
             input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,  /* ボールを上へ転がすと上へスクロール（FrostOrthoと同じ） */
                                <&zip_xy_to_scroll_mapper>,
                                <&zip_scroll_scaler 1 5>;
