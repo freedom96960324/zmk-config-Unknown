@@ -60,11 +60,11 @@
         mouse_layer {
             display-name = "Mouse";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &mkp LCLK  &mkp LCLK  &mkp RCLK  &mkp RCLK  &mkp MCLK
-&trans  &trans  &trans  &trans  &trans  &mkp LCLK  &mkp LCLK  &mkp RCLK  &mkp RCLK  &mkp MCLK
-&trans  &trans  &trans  &trans  &trans  &trans     &mkp MB4   &mkp MB5   &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans     &trans     &trans     &trans     &trans
-&trans  &trans  &trans  &trans  &trans  &trans     &trans     &trans     &trans     &mkp LCLK
+&kp Q         &kp W           &kp E           &kp R           &kp T      &mkp LCLK     &mkp LCLK       &mkp RCLK       &mkp RCLK        &mkp MCLK
+&kp A         &kp S           &kp D           &kp F           &kp G      &mkp LCLK     &mkp LCLK       &mkp RCLK       &mkp RCLK        &mkp MCLK
+&kp Z         &kp X           &kp C           &kp V           &kp B      &trans        &mkp MB4        &mkp MB5        &trans           &kp LC(V)
+&kp LCTRL     &kp LSHFT       &kp LALT        &trans          &trans     &trans        &trans          &trans          &trans           &kp LC(C)
+&kp UP_ARROW  &kp DOWN_ARROW  &kp LEFT_ARROW  &kp DOWN_ARROW  &mkp RCLK  &kp UP_ARROW  &kp DOWN_ARROW  &kp LEFT_ARROW  &kp RIGHT_ARROW  &mkp LCLK
             >;
         };
 
