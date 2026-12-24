@@ -31,6 +31,20 @@
         };
     };
 
+    combos {
+        compatible = "zmk,combos";
+
+        caplock {
+            bindings = <&kp CAPSLOCK>;
+            key-positions = <12 13>;
+        };
+
+        escape {
+            bindings = <&kp ESCAPE>;
+            key-positions = <0 9>;
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
