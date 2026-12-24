@@ -43,6 +43,11 @@
             bindings = <&kp ESCAPE>;
             key-positions = <0 9>;
         };
+
+        left-click {
+            bindings = <&mkp LCLK>;
+            key-positions = <16 17>;
+        };
     };
 
     keymap {
