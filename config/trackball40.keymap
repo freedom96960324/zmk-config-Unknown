@@ -27,8 +27,8 @@
         compatible = "zmk,conditional-layers";
 
         adjust_layer {
-            if-layers = <LOWER RAISE>;
-            then-layer = <ADJUST>;
+            if-layers = <1 2>;
+            then-layer = <2>;
         };
     };
 
@@ -38,11 +38,11 @@
         defoult-layer {
             display-name = "Base";
             bindings = <
-&kp Q      &kp W      &kp E     &kp R        &kp T      &kp Y      &kp U         &lt SCROLL I  &kp O      &kp P
-&kp A      &kp S      &kp D     &kp F        &kp G      &kp H      &lt SCROLL J  &kp K         &kp L      &kp MINUS
-&kp Z      &kp X      &kp C     &lt MOUSE V  &kp B      &kp N      &kp M         &kp COMMA     &kp DOT    &kp FSLH
-&kp LCTRL  &kp LSHFT  &kp LALT  &kp SPACE    &kp SPACE  &kp ENTER  &kp BSPC      &kp ENTER     &kp CAPS   &kp MINUS
-&kp UP     &kp DOWN   &kp LEFT  &kp RIGHT    &kp ENTER  &kp UP     &kp DOWN      &kp LEFT      &kp RIGHT  &mkp LCLK
+&kp Q      &kp W      &kp E     &kp R      &kp T      &kp Y      &kp U     &lt 4 I    &kp O      &kp P
+&kp A      &kp S      &kp D     &kp F      &kp G      &kp H      &lt 4 J   &kp K      &kp L      &kp MINUS
+&kp Z      &kp X      &kp C     &lt 3 V    &kp B      &kp N      &kp M     &kp COMMA  &kp DOT    &kp FSLH
+&kp LCTRL  &kp LSHFT  &kp LALT  &kp SPACE  &kp SPACE  &kp ENTER  &kp BSPC  &kp ENTER  &kp CAPS   &kp MINUS
+&kp UP     &kp DOWN   &kp LEFT  &kp RIGHT  &kp ENTER  &kp UP     &kp DOWN  &kp LEFT   &kp RIGHT  &mkp LCLK
             >;
         };
 
@@ -54,17 +54,6 @@
 &kp GRAVE  &kp TILDE  &kp UNDER  &kp PLUS  &kp SQT    &kp MINUS  &kp EQUAL  &kp LBKT  &kp RBKT  &kp BSLH
 &trans     &trans     &trans     &trans    &trans     &trans     &trans     &trans    &kp DEL   &kp ESC
 &kp PG_UP  &kp PG_DN  &kp HOME   &kp END   &trans     &kp PG_UP  &kp PG_DN  &kp HOME  &kp END   &trans
-            >;
-        };
-
-        raise_layer {
-            display-name = "Raise";
-            bindings = <
-&kp F1      &kp F2        &kp F3        &kp F4      &kp F5     &kp F6    &kp F7     &kp F8     &kp F9     &kp F10
-&kp F11     &kp F12       &kp CAPS      &kp INS     &kp PSCRN  &kp LEFT  &kp DOWN   &kp UP     &kp RIGHT  &kp END
-&kp C_MUTE  &kp C_VOL_DN  &kp C_VOL_UP  &kp C_PREV  &kp C_PP   &kp HOME  &kp PG_DN  &kp PG_UP  &kp END    &trans
-&trans      &trans        &trans        &trans      &trans     &trans    &trans     &trans     &trans     &trans
-&trans      &trans        &trans        &trans      &trans     &trans    &trans     &trans     &trans     &trans
             >;
         };
 
