@@ -1,0 +1,17 @@
+# 右手（トラックボール側）をセントラル（PCとつながる側）にする
+if SHIELD_TRACKBALL40_RIGHT
+
+config ZMK_KEYBOARD_NAME
+    default "trackball40"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_TRACKBALL40_LEFT || SHIELD_TRACKBALL40_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif

@@ -1,0 +1,12 @@
+file_format: "1"
+id: trackball40
+name: trackball40
+type: shield
+url: https://github.com/
+requires: [seeed_xiao]
+features:
+  - keys
+  - pointer
+siblings:
+  - trackball40_left
+  - trackball40_right

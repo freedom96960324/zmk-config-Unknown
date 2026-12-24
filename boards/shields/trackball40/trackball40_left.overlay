@@ -1,0 +1,17 @@
+/* 左手: 列 COL0-COL5 = XIAO D5-D10 */
+#include "trackball40.dtsi"
+
+&kscan0 {
+    col-gpios
+        = <&xiao_d 5 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 6 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 7 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 8 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 9 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 10 GPIO_ACTIVE_HIGH>
+        ;
+};
+
+/* D4/D5 と D8-D10 をキー用に使うので、ボード標準の I2C/SPI は止める */
+&xiao_i2c { status = "disabled"; };
+&xiao_spi { status = "disabled"; };

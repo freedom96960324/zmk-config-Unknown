@@ -1,0 +1,7 @@
+name: zmk-config-trackball40
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    board_root: .
+    dts_root: .

@@ -1,0 +1,5 @@
+config SHIELD_TRACKBALL40_LEFT
+    def_bool $(shields_list_contains,trackball40_left)
+
+config SHIELD_TRACKBALL40_RIGHT
+    def_bool $(shields_list_contains,trackball40_right)

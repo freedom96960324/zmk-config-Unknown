@@ -1,0 +1,76 @@
+/*
+ * 右手: 列 COL0-COL2 = D5-D7、COL3 = D11 (P0.15)、COL4 = D12 (P0.19)
+ * トラックボールセンサー PMW3610:
+ *   SCLK = D8 (P1.13) / SDIO = D9 (P1.14) / CS = D10 (P1.15) / MOTION = D13 (P1.01)
+ */
+#include "trackball40.dtsi"
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+#include <input/processors.dtsi>
+#include <dt-bindings/zmk/input_transform.h>
+
+&default_transform {
+    col-offset = <6>;
+};
+
+&kscan0 {
+    col-gpios
+        = <&xiao_d 5 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 6 GPIO_ACTIVE_HIGH>
+        , <&xiao_d 7 GPIO_ACTIVE_HIGH>
+        , <&gpio0 15 GPIO_ACTIVE_HIGH>
+        , <&gpio0 19 GPIO_ACTIVE_HIGH>
+        ;
+};
+
+&xiao_i2c { status = "disabled"; };
+&xiao_spi { status = "disabled"; };
+
+&spi0 { status = "disabled"; };
+
+/* 通信線(SDIO)は1本を読み書きで共用。読む間はマイコンが線を離すよう、GPIOで直接動かす */
+/ {
+    tb_spi: tb_spi {
+        compatible = "zephyr,spi-bitbang";
+        status = "okay";
+        #address-cells = <1>;
+        #size-cells = <0>;
+        clk-gpios = <&gpio1 13 GPIO_ACTIVE_HIGH>;
+        mosi-gpios = <&gpio1 14 GPIO_ACTIVE_HIGH>;
+        cs-gpios = <&gpio1 15 GPIO_ACTIVE_LOW>;
+
+        trackball: trackball@0 {
+            status = "okay";
+            compatible = "pixart,pmw3610-alt";
+            reg = <0>;
+            spi-max-frequency = <2000000>;
+            irq-gpios = <&gpio1 1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+            cpi = <600>;  /* moNa2 と同じ */
+            /* 2026-12-23 実機で確認：上下だけ逆だったので invert-y を有効にした */
+            // swap-xy;
+            // invert-x;
+            invert-y;
+            evt-type = <INPUT_EV_REL>;
+            x-input-code = <INPUT_REL_X>;
+            y-input-code = <INPUT_REL_Y>;
+        };
+    };
+};
+
+/*
+ * ボールの動き:
+ *  - オートマウスレイヤーは使わない（転がしてもレイヤーは変わらない）
+ *  - レイヤー5（Scroll）中はボールでスクロール
+ */
+/ {
+    trackball_listener: trackball_listener {
+        compatible = "zmk,input-listener";
+        device = <&trackball>;
+
+        scroller {
+            layers = <5>;
+            input-processors = <&zip_xy_transform INPUT_TRANSFORM_Y_INVERT>,  /* ボールを上へ転がすと上へスクロール（FrostOrthoと同じ） */
+                               <&zip_xy_to_scroll_mapper>,
+                               <&zip_scroll_scaler 1 5>;
+        };
+    };
+};
