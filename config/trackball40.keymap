@@ -56,11 +56,11 @@
         defoult-layer {
             display-name = "Base";
             bindings = <
-&kp Q             &kp W      &kp E     &kp R        &kp T      &kp Y        &kp U     &lt 3 I    &kp O         &mt EXCL P
-&kp A             &kp S      &kp D     &kp F        &kp G      &kp H        &lt 3 J   &kp K      &kp L         &mt QUESTION MINUS
-&mt LEFT_SHIFT Z  &kp X      &kp C     &lt 4 V      &kp B      &kp N        &kp M     &kp COMMA  &kp DOT       &kp LC(V)
-&kp LCTRL         &kp LSHFT  &kp LALT  &lt 1 SPACE  &kp SPACE  &lt 2 ENTER  &kp BSPC  &kp ENTER  &kp LEFT_WIN  &kp LC(C)
-&kp UP            &kp DOWN   &kp LEFT  &kp RIGHT    &kp ENTER  &kp UP       &kp DOWN  &kp LEFT   &kp RIGHT     &mkp LCLK
+&kp Q             &kp W      &kp E     &kp R             &kp T      &kp Y              &kp U     &lt 3 I    &kp O         &mt EXCL P
+&kp A             &kp S      &kp D     &kp F             &kp G      &kp H              &lt 3 J   &kp K      &kp L         &mt QUESTION MINUS
+&mt LEFT_SHIFT Z  &kp X      &kp C     &lt 4 V           &kp B      &kp N              &kp M     &kp COMMA  &kp DOT       &kp LC(V)
+&kp LCTRL         &kp LSHFT  &kp LALT  &lt 1 LEFT_ARROW  &kp SPACE  &lt 2 RIGHT_ARROW  &kp BSPC  &kp ENTER  &kp LEFT_WIN  &kp LC(C)
+&kp UP            &kp DOWN   &kp LEFT  &kp RIGHT         &mkp LCLK  &kp UP             &kp DOWN  &kp LEFT   &kp RIGHT     &mkp LCLK
             >;
         };
 
