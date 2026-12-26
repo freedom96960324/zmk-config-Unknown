@@ -2,7 +2,7 @@
 if SHIELD_TRACKBALL40_RIGHT
 
 config ZMK_KEYBOARD_NAME
-    default "trackball40"
+    default "Unknown"
 
 config ZMK_SPLIT_ROLE_CENTRAL
     default y
