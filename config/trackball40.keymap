@@ -22,15 +22,6 @@
 #define SCROLL 5
 
 / {
-    conditional_layers {
-        compatible = "zmk,conditional-layers";
-
-        adjust_layer {
-            if-layers = <1 4>;
-            then-layer = <4>;
-        };
-    };
-
     combos {
         compatible = "zmk,combos";
 
